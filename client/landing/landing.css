@@ -384,8 +384,9 @@ figcaption b {
 }
 .page p {
   margin: 0 0 1em;
-  text-wrap: pretty;
+  text-align: justify;
   hyphens: auto;
+  -webkit-hyphens: auto;
 }
 .drop::first-letter {
   float: left;

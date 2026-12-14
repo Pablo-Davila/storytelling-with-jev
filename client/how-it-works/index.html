@@ -20,8 +20,8 @@
         <p class="kicker">how it works</p>
         <h1>From a page of words to a scene in pencil</h1>
         <p>
-          Every choice about what a scene shows is made by Jev, a model that answers typed questions. The code only
-          draws its answers.
+          A page is split into actions. <a href="https://typesafe.ai">Jev</a> answers a fixed set of questions about
+          each scene, and the browser draws those answers as a 3D world.
         </p>
       </header>
 
@@ -30,18 +30,21 @@
           <h2 id="page-title">One page, as it is drawn</h2>
           <ol class="steps">
             <li>
-              <h3>You write</h3>
+              <h3>You write a page</h3>
               <p>
-                Type a page, or say it aloud. While you type, Jev checks whether the last sentence breaks off (“the deer
-                is next to the”). Once it doesn’t, the page starts to draw.
+                Type it, or say it into the microphone. Drawing waits while the last sentence is unfinished (i.e. “the
+                deer is next to the”). Jev is asked whether a given sentence breaks off, and the page only starts once
+                it's complete. Press Enter and the page is taken as it stands, then the book turns.
               </p>
             </li>
             <li>
               <h3>It becomes steps</h3>
               <p>
-                A page often tells several actions, and one scene can’t show them all at once. Jev first checks whether
-                it plays as written, one step a sentence. Most pages do. When one doesn’t, a small language model splits
-                it into steps of one action each, adding only what someone must do first to be ready.
+                Jev naturally maps one sentence to one action, so a sentence that includes multiple actions has to be
+                split. Jev is asked first whether the current page is a single action. Most pages are, and those are
+                played as written. However, when a sentence tells several things, or someone must stand up or walk over
+                before the next action can happen, a separate language model splits the new words into steps. It keeps a
+                number the text gave. The only steps it adds are the ones that get someone ready for the next action.
               </p>
               <figure class="example tile">
                 <blockquote>A girl sits on a chair in a garden and picks up a pear.</blockquote>
@@ -56,66 +59,134 @@
             <li>
               <h3>Jev answers questions about each step</h3>
               <p>
-                For each step, <a href="https://typesafe.ai">Jev</a> reads the step, the earlier pages and the steps of
-                this page already played. It answers typed questions in one to four rounds, each building on the last:
-                who is here, what each one does, to whom and with what, where, in what light and weather. Jev picks from
-                a list, so a language model counts how many there are of each.
+                For each step, Jev reads that step, the earlier pages, and the steps of this page that have already
+                played. Every question offers a fixed set of answers, and Jev returns a probability for each one. The
+                answer is yes or no, one choice from a list, or a score on a scale.
               </p>
-            </li>
-            <li>
-              <h3>The answers become a plan</h3>
               <p>
-                The plan changes only what the step changes: who arrives or leaves, where they go, who holds, sits on or
-                rides what. Everything else stays as the last step left it.
+                The questions are asked in up to four rounds. A later round can refer to what an earlier round decided.
+                The later rounds are skipped when there is nothing new for them to ask.
+              </p>
+              <p>
+                The first round always runs. It asks where the step takes place, how light the scene is, and what the
+                weather is. It asks which kinds of thing the step is about, such as a person, an animal, or an object.
+                For anyone already on stage, it asks what they are doing, how big they are, and where they stand.
+              </p>
+              <p>
+                The second round runs when a new kind of thing may be in the step, or when the place is new. It asks
+                which models of that kind to show, such as which dog. For a new outdoor place, it asks whether the
+                ground is flat or hilly, and whether there is water.
+              </p>
+              <p>
+                The third round runs when a character has not yet been matched to a word in the story, or when two or
+                more people are on stage, or two or more animals. Jev is asked which word of the story each model plays.
+                In the example above, steps 2, 3, and 4 then see “the girl” as the girl from step 1.
+              </p>
+              <p>
+                The fourth round runs when someone or something new arrives. Jev is asked what each newcomer is doing,
+                and where they stand. It then asks again about the people already there. This time the newcomers can be
+                named, so Jev can say who faces whom, who stands beside whom, and what one of them does to another.
+              </p>
+              <p>
+                While Jev answers the last round, the language model that splits pages counts how many of each model to
+                show. Jev’s questions cannot ask for a number, so this model answers that part. The count is a whole
+                number from 1 to 40. A number written in the text is kept as written. A flock, or “some”, is given the
+                number an illustrator would draw. The count is what the picture shows once this step has happened, so
+                anything the page brings only later is left out. Someone already on stage keeps their count unless more
+                of them arrive or some leave.
               </p>
             </li>
             <li>
               <h3>The scene acts it out</h3>
               <p>
-                The stage loads the models, places the cast, fits hands to what they touch and frames the shot. When the
-                characters finish, the next step starts.
+                The answers become a plan. It starts from the scene the last step left, and changes only what this step
+                changes: who arrives or leaves, where they go, and who holds, sits on, or rides what.
+              </p>
+              <p>
+                Whoever does the action walks to where it starts, around anyone standing still. The action then plays,
+                fitted so the part that does it meets the thing. When it finishes, the next step starts.
+              </p>
+              <p>
+                The camera stays with whoever the step is about, and with whoever they deal with. It glides to a new
+                view, and cuts only when the scene itself changes: a new page, a new place, or a new arrangement of who
+                is where.
               </p>
             </li>
           </ol>
+          <p>
+            The browser keeps the story between those steps. It remembers who is on stage, what they hold, and where the
+            last step ended, and it sends Jev and the language model only that, with the earlier pages. It plays the
+            steps in order, so the next sentence starts from the scene the last one left. That is how “she” and “six
+            goats” carry on.
+          </p>
           <p class="aside">
-            In the storybook, the panel at the top right shows each page’s steps and what Jev decided for them.
+            In the storybook, the button at the top right opens this page’s steps and the answers Jev gave.
+          </p>
+        </section>
+
+        <section aria-labelledby="fit-title">
+          <h2 id="fit-title">Making objects interact</h2>
+          <p>
+            When a character needs to perform an action, the person plays a recorded action fitted onto their own body.
+            Every person uses animations from a library of recorded actions.
+          </p>
+          <p>
+            When a person is interacting with an object, that recorded action is made into an animation between the
+            actor and the recipient.
+          </p>
+          <p>
+            The actor is then slid and turned so the action lands on the recipient. When picking something up, a hand
+            meets the object, or its near side when the object is too big to hold. When kicking, a foot meets the near
+            face of the object. When chopping with an axe, the axe meets the wood of the trunk, not the leaves. When
+            sittting, hips meet a seat, and the legs bend so the feet stay on the floor.
+          </p>
+          <p>
+            Fallbacks for certain interactions (i.e. a pickup where a hand cannot reach, or a sit that cannot land) are
+            handled on their own. If a hand is only a little short of the object, the body comes down and the fit is
+            tried again. If the hand still cannot reach the object, the object comes to the hand. If the person cannot
+            sit on the seat, or the seat is too narrow for everyone on it, the sit is not played, and they stand beside
+            the seat.
           </p>
         </section>
 
         <section aria-labelledby="split-title">
-          <h2 id="split-title">Jev decides, the code works out</h2>
+          <h2 id="split-title">What is asked, and what is drawn</h2>
+          <p>
+            Jev chooses among answers the renderer can draw. Where a body stands, which way it walks, and how a hand
+            meets an object are worked out from those answers and from the models.
+          </p>
           <div class="ledger tile">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Jev decides</th>
-                  <th scope="col">The code works out</th>
+                  <th scope="col">Jev answers</th>
+                  <th scope="col">The browser works out</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Who and what is in the scene, and how big</td>
-                  <td>Which model files to load, and when</td>
+                  <td>Which model to load. How many comes from the language model</td>
                 </tr>
                 <tr>
-                  <td>What each one does, to whom, with what, held how</td>
-                  <td>How hands, feet and objects meet</td>
+                  <td>What each one does, to whom, and with what</td>
+                  <td>The fit: where they stand so a hand, a tool or a foot meets that thing</td>
                 </tr>
                 <tr>
-                  <td>Who faces, follows or stands by whom</td>
-                  <td>Exact spots, clear of each other</td>
+                  <td>Who faces whom, and who stands beside whom</td>
+                  <td>A place on the ground, clear of the others</td>
                 </tr>
                 <tr>
-                  <td>How they get there (walk, run, sneak…) and how fast</td>
-                  <td>The route, round anything in the way</td>
+                  <td>How they go, and how fast</td>
+                  <td>The path, around anything in the way</td>
                 </tr>
                 <tr>
-                  <td>Whom the story is about at this moment</td>
-                  <td>The camera: one medium shot, from the clearest side</td>
+                  <td>Who this moment is about</td>
+                  <td>The camera, held on them and on whoever they deal with</td>
                 </tr>
                 <tr>
-                  <td>The place, time of day, weather, light and particles</td>
-                  <td>Drawing the land, plants, sky and weather</td>
+                  <td>The place, the time of day, the weather</td>
+                  <td>The land, the plants, the sky, the rain or snow</td>
                 </tr>
               </tbody>
             </table>
@@ -123,39 +194,53 @@
         </section>
 
         <section aria-labelledby="unsaid-title">
-          <h2 id="unsaid-title">What the story doesn’t say</h2>
+          <h2 id="unsaid-title">What the page leaves out</h2>
           <p>
-            Jev infers it. No code says “if it rains, add puddles” or “a forest has these trees”. A page that never
-            names a place still happens where its characters most likely are, at the likely time of day and in the
-            likely weather, and the land, plants and sky are drawn as that place would look. Only when nothing hints at
-            a place is the page left as blank paper.
-          </p>
-          <p>
-            That is why the same questions work for any story. When a scene comes out wrong, the fix goes into a
-            question, its options or the order they are asked in, never into a special case.
+            When the text names no place, no time of day and no weather, Jev is asked to infer them from who is there
+            and what they are doing. The plants, the light and the weather are then the ones that belong to the place it
+            picked. There is no separate rule that rain means puddles, or that a forest means one particular set of
+            trees. If nothing in the step suggests a place at all, the answer is no place, and the page is blank paper.
           </p>
         </section>
 
         <section aria-labelledby="picture-title">
-          <h2 id="picture-title">The picture</h2>
+          <h2 id="picture-title">Drawing the world in pencil</h2>
           <p>
-            Places are lands grown with their own plants, seas and rivers. One room, our lecture hall, is a
-            Gaussian-splat capture. The camera frames whoever the story is about together with whoever they deal with,
-            gliding within a scene and cutting to the next.
+            When Jev chooses an outdoor place, the scene is set outdoors. The ground is then generated as one kind of
+            landscape, such as a meadow, a forest, or a desert, and it is grown with the plants that belong there. A sea
+            or a river is added when the answers call for water.
           </p>
           <p>
-            Everything is rendered in the browser with WebGPU and redrawn as pencil on paper: graphite shading, strokes
-            along the edges, scribbles across the surfaces.
+            When Jev chooses an indoor place, the only room is our lecture hall. It was photographed and rebuilt as a 3D
+            picture of the room, a Gaussian splat, and that picture is drawn behind the characters, who stand on its
+            stage.
+          </p>
+          <p>
+            The scene is drawn in 3D in the browser, with three.js. Browsers that can use WebGPU do, and the others use
+            WebGL 2.
+          </p>
+          <p>
+            A pencil filter then redraws that picture. Each pixel is shaded from the color of the paper to graphite by
+            how bright it was. A line is drawn where the brightness changes fastest, once for the big shapes and again,
+            more sharply, for a small thing such as rain. Where a surface turns toward or away from the camera, that
+            turn is broken into scribbles rather than one solid line. A line is also drawn where the depth jumps, as at
+            the edge of a body or the crest of a wave, and those lines fade toward the horizon. Strokes on the
+            characters are finer than strokes on the landscape.
           </p>
         </section>
 
         <section aria-labelledby="limits-title">
-          <h2 id="limits-title">What it can’t do yet</h2>
+          <h2 id="limits-title">What it can’t show</h2>
           <ul class="limits">
-            <li>Only the catalog’s models can appear. A note says when a page names something it lacks.</li>
-            <li>The only room is our lecture hall. A scene in any other room stands on blank paper.</li>
-            <li>One object interaction (chop, give, sit…) plays at a time, and a page has at most 12 steps.</li>
-            <li>A scene shows at most 40 of one thing.</li>
+            <li>
+              Only the catalog’s models can appear. A step that names something else still plays, and the page says it
+              isn’t in the model library yet.
+            </li>
+            <li>The only room is the lecture hall. Any other room is blank paper.</li>
+            <li>
+              One action on an object plays at a time. Several people can share one seat. A page has at most 12 steps.
+            </li>
+            <li>A scene shows at most 40 of any one thing.</li>
           </ul>
         </section>
 
