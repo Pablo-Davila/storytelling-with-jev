@@ -34,11 +34,8 @@
   <body>
     <main>
       <header>
-        <h1>Type a story. Jev selects the interaction.</h1>
-        <p>
-          Jev chooses actions, participants and supported object states. Local tools fit contact or apply a state
-          transition. One active interaction: chop, pick up fruit, sit, or tip a tree over.
-        </p>
+        <h1>Live interaction prototype</h1>
+        <p>With a Jev key, try one action at a time: chop, pick up fruit, sit, or tip over a tree.</p>
         <p id="status" class="summary" role="status">Checking the local planner backend…</p>
       </header>
       <label for="story">Story text</label>
@@ -54,22 +51,12 @@
         <button id="clear">Clear scene</button>
       </div>
       <p id="agent-state" role="status">Waiting for a story.</p>
-      <pre id="trace">Planner → asset loading → contact fit → validation → execution</pre>
       <div class="viewport tile"><canvas id="scene" aria-label="Validated story interaction"></canvas></div>
-      <div class="notes">
-        <p class="note">
-          Live typing uses your configured Jev key and the existing debounce/request pipeline. No model call is made per
-          animation frame. Repeated descriptions preserve the current motion; a completed pickup stays held. Editing
-          pauses execution until the latest plan arrives. Removing an action freezes the last safe pose; clearing the
-          scene removes it.
-        </p>
-        <p class="note">
-          Profiles use geometric and bone proxies, not certified physical realism. Falling tips the existing tree away
-          from the character and keeps it above the flat ground; it does not fracture wood or simulate impacts. The tree
-          stays down on repeated updates. Unsupported actions, invalid bindings and failed fits are reported. Approach
-          walks, occupancy inference, bystanders and general story-beat queues remain unsupported.
-        </p>
-      </div>
+      <details class="lab-details">
+        <summary>Execution trace</summary>
+        <pre id="trace">Waiting for an interaction.</pre>
+        <p>The offline preview tips the tree, then keeps it in the fallen state.</p>
+      </details>
     </main>
     <script type="module" src="./agent.js"></script>
     <script type="module" src="/client/site/nav.js"></script>

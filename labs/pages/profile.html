@@ -35,17 +35,12 @@
     <main>
       <header>
         <h1>Different actions need different contacts.</h1>
-        <p>
-          Existing assets and motions, with separate strike, grasp and support profiles. These are component
-          experiments.
-        </p>
+        <p>Compare how the same motion lands with default spacing and with a fit for striking, grasping, or sitting.</p>
         <p id="profile-summary" class="summary"></p>
         <label class="choose"
           >Situation
           <select id="case"></select
         ></label>
-        <p id="policy"></p>
-        <p id="limits" class="note"></p>
       </header>
       <div class="viewport tile">
         <canvas id="scene" aria-label="Default and profile-fitted interaction views"></canvas>
@@ -69,18 +64,15 @@
         <label>Clip position <input id="time" type="range" min="0" max="1" step=".001" value="0" /></label>
         <label><input id="markers" type="checkbox" checked /> Contact markers</label>
       </div>
-      <div class="notes">
-        <p class="note">
-          Playback loops replay the fixture from its initial state. A successful pickup attaches the prop at the
-          selected phase; scrubbing backward resets it. Declared occupied hands/seats are declined before action. These
-          states are provided by the fixture, not inferred from an image. No Jev requests are made.
+      <details class="lab-details">
+        <summary>Case rules and measurements</summary>
+        <p id="policy"></p>
+        <p id="limits" class="note"></p>
+        <p>
+          These offline cases measure contact using bones and mesh geometry. Each loop resets to its starting state. The
+          case supplies whether a hand or seat is already occupied.
         </p>
-        <p class="note">
-          Contact/seat/foot markers are bone and geometry proxies. Zero fitted gap or attachment drift is partly
-          guaranteed by construction. Passing a component does not establish finger closure, whole-body collision
-          safety, visual realism, approach motion or story persistence. The full story interaction remains unmeasured.
-        </p>
-      </div>
+      </details>
     </main>
     <script type="module" src="./profile.js"></script>
     <script type="module" src="/client/site/nav.js"></script>

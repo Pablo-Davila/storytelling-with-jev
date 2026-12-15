@@ -18,7 +18,7 @@ let current = SCENE_CASES[0],
   busy = false,
   enabled = false;
 $('summary').textContent =
-  `${s.scenes} scenes · ${s.sequentialScenes} sequential · ${s.beats} beats · ${s.passedBeats} beats pass checks · ${s.failedBeats} beats fail checks · ${s.unsupported} unsupported`;
+  `${s.scenes} scenes · ${s.beats} beats · ${s.passedBeats} passed · ${s.failedBeats} failed · ${s.unsupported} unsupported`;
 function table(headers, rows) {
   const t = node('table'),
     head = node('tr');
@@ -58,17 +58,35 @@ function render() {
   });
   const detail = $('detail');
   detail.replaceChildren(node('p', b.text, 'story tile'));
-  detail.append(
-    node(
-      'p',
-      `Controller check: ${r.execution}. Story goal achieved: ${r.execution === 'unsupported' ? 'unmeasured' : r.goalAchieved ? 'yes within these component checks' : 'no'}. Jev interpretation: unmeasured in this offline run.`,
-      r.execution,
+  const outcome = {
+    pass: 'Passed the controller checks',
+    fail: 'Failed the controller checks',
+    unsupported: 'Unsupported by the controller',
+  };
+  detail.append(node('p', outcome[r.execution], r.execution));
+  if (current.note) detail.append(node('p', current.note));
+  if (r.missing) detail.append(node('p', 'Missing: ' + r.missing.join(', '), 'unsupported'));
+  const checks = section(detail, 'Expected outcomes and observed checks');
+  checks.append(
+    table(
+      ['Check', 'Expected', 'Observed', 'Result'],
+      r.checks.map(c => [
+        c.kind + (c.entity ? ': ' + c.entity + '.' + (c.field ?? 'present') : ''),
+        c.equals ??
+          c.expected ??
+          c.roles ??
+          c.entities ??
+          (c.kind === 'noFallReplay' ? false : c.actor ? { actor: c.actor, target: c.target } : null),
+        c.actual ?? null,
+        c.pass === null ? 'unmeasured' : c.pass ? 'pass' : 'fail',
+      ]),
     ),
   );
-  if (current.note) detail.append(node('p', current.note, 'tile'));
-  if (r.missing) detail.append(node('p', 'Missing: ' + r.missing.join(', '), 'unsupported'));
+  const diagnostics = node('details', undefined, 'lab-details');
+  diagnostics.append(node('summary', 'Controller details'));
+  detail.append(diagnostics);
   const columns = node('div', undefined, 'columns');
-  detail.append(columns);
+  diagnostics.append(columns);
   const objects = section(columns, 'Participants and desired fields');
   objects.append(
     table(
@@ -99,7 +117,7 @@ function render() {
     );
     interactions.append(card);
   }
-  const resolved = section(detail, 'Resolved execution plan');
+  const resolved = section(diagnostics, 'Resolved execution plan');
   resolved.append(node('pre', json(r.resolvedPlan)));
   resolved.append(
     node(
@@ -107,23 +125,7 @@ function render() {
       'This is the planner output from authored fields. For an unsupported beat it is shown for diagnosis and is not executed.',
     ),
   );
-  const checks = section(detail, 'Expected outcomes and observed checks');
-  checks.append(
-    table(
-      ['Check', 'Expected', 'Observed', 'Result'],
-      r.checks.map(c => [
-        c.kind + (c.entity ? ': ' + c.entity + '.' + (c.field ?? 'present') : ''),
-        c.equals ??
-          c.expected ??
-          c.roles ??
-          c.entities ??
-          (c.kind === 'noFallReplay' ? false : c.actor ? { actor: c.actor, target: c.target } : null),
-        c.actual ?? null,
-        c.pass === null ? 'unmeasured' : c.pass ? 'pass' : 'fail',
-      ]),
-    ),
-  );
-  const actual = section(detail, 'Observed controller state');
+  const actual = section(diagnostics, 'Observed controller state');
   actual.append(node('pre', r.actual ? json(r.actual) : 'Not executed: no registered adapter for this beat.'));
 }
 $('scene').onchange = () => {
@@ -181,5 +183,5 @@ try {
     ? 'Ready. Live checks run only when you click the button.'
     : 'Configure TYPESAFE_API_KEY on the server to enable live checks.';
 } catch {
-  $('backend').textContent = 'Local backend unavailable. Offline results remain available.';
+  $('backend').textContent = 'The live check is unavailable. Run the app locally with a Jev key to enable it.';
 }

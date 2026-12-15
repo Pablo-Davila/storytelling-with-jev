@@ -35,7 +35,10 @@
     <main>
       <header>
         <h1>Where should the character stand?</h1>
-        <p>The same character, tree, axe and chopping animation. Three ways to place them.</p>
+        <p>
+          Compare default spacing, a marked standing point, and a fit to the trunk. Select “Show strike frame” to see
+          where the axe lands.
+        </p>
         <label class="choose"
           >Test situation
           <select id="scenario"></select
@@ -43,7 +46,7 @@
       </header>
       <div class="viewport tile">
         <canvas id="comparison" aria-label="Three synchronized views of the farmer chopping beside the oak"></canvas>
-        <p id="status" role="status">Loading the four existing assets…</p>
+        <p id="status" role="status">Loading the comparison…</p>
       </div>
       <div id="results" class="results">
         <section>
@@ -66,61 +69,48 @@
           <label>Animation <input id="time" type="range" min="0" max="1" step=".001" value="0" /></label>
           <label><input id="markers" type="checkbox" checked /> Contact markers</label>
         </div>
-        <div class="row">
-          <label
-            >Farmer size <input id="actor-scale" type="range" min=".75" max="1.25" step=".05" value="1" /><output
-              id="actor-value"
-              >1.00×</output
-            ></label
-          >
-          <label
-            >Tree size <input id="tree-scale" type="range" min=".75" max="1.25" step=".05" value="1" /><output
-              id="tree-value"
-              >1.00×</output
-            ></label
-          >
-          <label
-            >Tree rotation <input id="tree-yaw" type="range" min="-90" max="90" step="15" value="0" /><output
-              id="yaw-value"
-              >0°</output
-            ></label
-          >
-          <button id="reset">Reset</button>
-        </div>
+        <details class="lab-controls">
+          <summary>Adjust sizes and rotation</summary>
+          <div class="row">
+            <label
+              >Farmer size <input id="actor-scale" type="range" min=".75" max="1.25" step=".05" value="1" /><output
+                id="actor-value"
+                >1.00×</output
+              ></label
+            >
+            <label
+              >Tree size <input id="tree-scale" type="range" min=".75" max="1.25" step=".05" value="1" /><output
+                id="tree-value"
+                >1.00×</output
+              ></label
+            >
+            <label
+              >Tree rotation <input id="tree-yaw" type="range" min="-90" max="90" step="15" value="0" /><output
+                id="yaw-value"
+                >0°</output
+              ></label
+            >
+            <button id="reset">Reset</button>
+          </div>
+        </details>
       </div>
-      <div class="notes">
-        <div>
-          <p class="note">
-            <i class="dot" style="background: #d9483b"></i>trunk contact point
-            <i class="dot" style="background: #e0a32e"></i>axe edge · Drag to orbit all three views; scroll to zoom.
-          </p>
-          <details class="note">
-            <summary>How does geometry + animation fitting work?</summary>
-            <p>
-              Attach the existing axe to the hand and sample the retargeted chopping clip at 120 times. Keep tip
-              positions moving downward, above 25% and below 90% of character height, and at least 10 cm forward. Choose
-              the sample with greatest forward reach. This is a motion heuristic, not visual impact recognition or a
-              labelled impact frame.
-            </p>
-            <p>
-              Estimate the lower trunk from a horizontal mesh cross-section, excluding foliage by material name. Raycast
-              the actual wood at the selected swing height. Turn and translate the character so its axe tip meets that
-              surface. Try eight standing directions to avoid blocked stances. The body pose and motion stay fixed.
-            </p>
-            <p>
-              Zero strike gap follows from the fit itself. Independent impact annotations, off-hand grip, whole-tool
-              collision, approach paths and visual review are still needed to assess a complete interaction.
-            </p>
-          </details>
-        </div>
-        <p class="note">
-          Pass requires ≤5 cm strike gap, ≤3 cm cycle tip-penetration proxy, and a clear stance. Window error at ±40 ms
-          is descriptive: the axe should withdraw from contact. Zero fitted gap is expected by construction. The manual
-          oak point is reused unchanged for other assets. Foliage is excluded by material names; body clearance and
-          lower-trunk penetration use proxies. Walking paths, hand grip and full blade collision are not measured. These
-          are development stress tests, not a held-out benchmark. No model API calls are used.
+      <p class="note">
+        <i class="dot" style="background: #d9483b"></i>trunk contact point
+        <i class="dot" style="background: #e0a32e"></i>axe edge · Drag to orbit all three views. Scroll to zoom.
+      </p>
+      <details class="lab-details">
+        <summary>Method and pass criteria</summary>
+        <p>
+          Sample the chopping animation to find the downward swing’s farthest forward point. Raycast the trunk at that
+          height, then turn and move the character so the axe meets the wood. The marked standing point was set on the
+          reference oak and reused across cases.
         </p>
-      </div>
+        <p>
+          A pass requires a strike gap of at most 5 cm, at most 3 cm of estimated tip penetration over the swing, and a
+          clear stance. The fit directly minimizes the strike gap. These development cases measure placement using body
+          and tool proxies.
+        </p>
+      </details>
     </main>
     <script type="module" src="./contact.js"></script>
     <script type="module" src="/client/site/nav.js"></script>

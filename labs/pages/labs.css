@@ -260,23 +260,23 @@ dd {
 /* Labs home: each drawing a print, framed in pencil over a hatched shadow. */
 .labs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 60px 36px;
   margin: 64px 0 0;
   padding: 0;
   list-style: none;
 }
-@media (min-width: 1000px) {
-  .labs {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .labs li {
-    grid-column: span 2;
-  }
-  /* The last two, with wide drawings, share the second row. */
-  .labs li:nth-child(n + 4) {
-    grid-column: span 3;
-  }
+.lab-details {
+  margin-top: 28px;
+}
+.lab-details summary,
+.lab-controls summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+}
+.lab-controls > .row {
+  margin-top: 12px;
 }
 .labs a {
   position: relative;
@@ -430,6 +430,10 @@ dd {
 }
 
 @media (max-width: 800px) {
+  .labs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
   .viewport {
     height: 340px;
   }
