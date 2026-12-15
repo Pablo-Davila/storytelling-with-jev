@@ -16,20 +16,35 @@
     <main>
       <header>
         <h1>Labs</h1>
-        <p>
-          Experiments and evaluations for the storybook's interactions. They run on the app's own code but are not part
-          of the storybook.
-        </p>
+        <p>See how the storybook fits actions to objects and carries their effects from one step to the next.</p>
       </header>
-      <ul id="labs" class="labs"></ul>
+      <ul class="labs">
+        <li>
+          <a href="/labs/pages/contact.html">
+            <img class="tile" src="/labs/images/contact.png" alt="" />
+            <strong>Chopping contact</strong>
+            <span>Pause at the strike and compare three ways to line up the axe with the trunk.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/labs/pages/scene-eval.html">
+            <img class="tile" src="/labs/images/scene-eval.png" alt="" />
+            <strong>Story continuity</strong>
+            <span>Step through short stories and see whether actions preserve the right objects and states.</span>
+          </a>
+        </li>
+      </ul>
+      <details class="lab-details">
+        <summary>More experiments</summary>
+        <ul>
+          <li><a href="/labs/pages/profile.html">Contact profiles</a> for striking, grasping, and sitting</li>
+          <li>
+            <a href="/labs/pages/interaction-suite.html">Interaction cases</a> and their asset and motion requirements
+          </li>
+          <li><a href="/labs/pages/agent.html">Live interaction prototype</a> with an offline tree-fall preview</li>
+        </ul>
+      </details>
     </main>
-    <script type="module">
-      import '/client/site/nav.js';
-      import { LABS } from '/labs/pages/list.js';
-      document.getElementById('labs').innerHTML = LABS.map(
-        ({ page, name, about }) =>
-          `<li><a href="/labs/pages/${page}"><img class="tile" src="/labs/images/${page.replace('.html', '.png')}" alt="" /><strong>${name}</strong><span>${about}</span></a></li>`,
-      ).join('');
-    </script>
+    <script type="module" src="/client/site/nav.js"></script>
   </body>
 </html>

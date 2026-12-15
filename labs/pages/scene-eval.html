@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Scene and sequence evaluation</title>
+    <title>Story continuity evaluation</title>
     <link rel="icon" href="data:," />
     <link
       rel="stylesheet"
@@ -15,18 +15,11 @@
   <body>
     <main>
       <header>
-        <p class="kicker">SCENE AND SEQUENCE EVALUATION</p>
-        <h1>What should happen as the story grows?</h1>
-        <p>
-          Each scene defines participants, desired fields, interaction roles, local execution rules, and checks after
-          each story beat.
-        </p>
+        <h1>Does the story remember?</h1>
+        <p>Follow a scene one beat at a time and compare what should carry forward with what the controller kept.</p>
         <p id="summary" class="summary" role="status">Loading results…</p>
+        <p class="note">Offline checks use authored scene inputs and measure the controller’s behavior.</p>
       </header>
-      <p class="tile">
-        Offline results feed authored fields into the actual agent controller and geometry tools. They measure neither
-        Jev's language accuracy nor complete scene success. Missing controllers remain unsupported.
-      </p>
       <div class="toolbar">
         <label>Scene<select id="scene"></select></label><button id="download">Download all cases and results</button>
       </div>
@@ -35,17 +28,13 @@
         <nav id="timeline" class="choices" aria-label="Story beats"></nav>
       </section>
       <article id="detail"></article>
-      <section class="part">
-        <h2>Test Jev's interpretation separately</h2>
-        <p>
-          This optional check sends this scene's growing story text through the existing backend. It compares the
-          returned fields afterwards. It uses your configured Jev credit, makes one scene request per beat (additional
-          model calls may be needed for subject and scenery details), and does not animate the scene.
-        </p>
+      <details class="lab-details">
+        <summary>Check Jev’s interpretation</summary>
+        <p>Compare Jev’s answers with the expected fields one beat at a time. This uses Jev credit.</p>
         <button id="live" class="main" disabled>Test this scene with Jev</button>
         <p id="backend" role="status">Checking backend…</p>
         <pre id="live-results">No live semantic checks have run.</pre>
-      </section>
+      </details>
     </main>
     <script type="module" src="./scene-eval.js"></script>
     <script type="module" src="/client/site/nav.js"></script>
