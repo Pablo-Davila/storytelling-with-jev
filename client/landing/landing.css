@@ -271,12 +271,17 @@ h1 .underline path + path {
   padding: 10px;
   background: var(--sheet);
 }
-.frame iframe {
+.frame iframe,
+.frame video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
   background: var(--ink);
+}
+/* A recording keeps its own shape. */
+.frame video {
+  aspect-ratio: auto;
 }
 .frame::after {
   content: '';

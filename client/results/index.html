@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Results · Storytelling with Jev</title>
+    <meta
+      name="description"
+      content="What the storybook does well, where it falls short, and where it could go next, with demo videos."
+    />
+    <meta name="theme-color" content="#f4ecdc" />
+    <link rel="icon" href="data:," />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="/client/site/site.css" />
+    <link rel="stylesheet" href="/client/how-it-works/how-it-works.css" />
+    <link rel="stylesheet" href="/client/results/results.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="kicker">results</p>
+        <h1>What worked, what didn’t, and what’s next</h1>
+        <p>
+          We set out to see whether a model that only answers fixed questions could direct a whole 3D scene from a
+          children’s story. Here is what it can do, where it fails, and what we would try next.
+        </p>
+      </header>
+
+      <article class="read">
+        <!-- The demo videos, as on the landing page (client/landing/index.html): change both together. -->
+        <section aria-labelledby="films-title">
+          <h2 id="films-title">See it draw</h2>
+          <figure class="film">
+            <div class="frame">
+              <video
+                src="/assets/videos/demo1.mp4"
+                poster="/assets/videos/demo1.jpg"
+                controls
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="Storytelling with Jev: Elsa and Anna, a story in five pages"
+              ></video>
+            </div>
+            <figcaption>
+              <b>fig. 1</b> Elsa and Anna walk in the snowy mountains, an ice castle appears, and the next day they make
+              up in our lecture hall.
+            </figcaption>
+          </figure>
+          <figure class="film">
+            <div class="frame">
+              <video
+                src="/assets/videos/demo2.mp4"
+                poster="/assets/videos/demo2.jpg"
+                controls
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="Storytelling with Jev: one story, from a king dancing to a dinosaur chase"
+              ></video>
+            </div>
+            <figcaption>
+              <b>fig. 2</b> A scene that changes as you write: dancers, horses, a snowman in the rain, and a dinosaur
+              chase.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section aria-labelledby="worked-title">
+          <h2 id="worked-title">What worked</h2>
+          <ul class="verdicts good">
+            <li>
+              <h3>Questions instead of rules</h3>
+              <p>
+                Every choice about a scene is an answer from Jev: who is there, where, at what time of day, in what
+                weather, doing what. No code says “rain means puddles” or “a forest means these trees”, so the same
+                questions work for a desert chase, a snowy forest or a ship in a storm. When the text leaves something
+                out, Jev infers it from who is there and what they are doing.
+              </p>
+            </li>
+            <li>
+              <h3>A scene that follows the writing</h3>
+              <p>
+                The scene is drawn at every pause, while the sentence is still being written. Added words continue it,
+                changed words redraw only what changed, and the rest stays. Changing “dance” to “do a backflip” keeps
+                the same three dancers in the same desert.
+              </p>
+            </li>
+            <li>
+              <h3>A story that remembers</h3>
+              <p>
+                Each page is read with the pages before it. “He”, “they” and “two more” find the right characters, and a
+                chase that stops can start again where it left off. Jev can’t answer with a number, so a small language
+                model counts, and “ten more goats join it” gives eleven goats.
+              </p>
+            </li>
+            <li>
+              <h3>Hands and tools that meet what they touch</h3>
+              <p>
+                Recorded actions are fitted to each body and each object. A chop lands on the wood, a kick on the near
+                side of what it kicks, a sit on the seat, and a hand on what it picks up. Impossible cases, such as an
+                occupied seat or busy hands, are declined.
+              </p>
+            </li>
+            <li>
+              <h3>Our own lecture hall as a place</h3>
+              <p>
+                We photographed our lecture hall and rebuilt it as a Gaussian splat, 2.2 million soft points of colour.
+                Stories can now go there, and the characters stand on its stage. Drawn with everything else it ran at
+                about 18 frames a second; drawn on its own as the picture behind the characters, at about 52.
+              </p>
+            </li>
+            <li>
+              <h3>One look for everything</h3>
+              <p>
+                Models from many sources, generated landscapes and a photographed room all pass through the same pencil
+                filter, so they read as one drawing.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="failed-title">
+          <h2 id="failed-title">What didn’t</h2>
+          <ul class="verdicts bad">
+            <li>
+              <h3>Only what the library has</h3>
+              <p>
+                A character or object can appear only if its model is in our catalog. A step that names anything else
+                still plays without it, and the page says it isn’t in the library yet.
+              </p>
+            </li>
+            <li>
+              <h3>Changing a world that is already there</h3>
+              <p>
+                In our scene tests, 31 of 48 steps pass, 2 fail and 15 need something we haven’t built. Both failures
+                are edits to the world: changing a fallen tree’s season stands it up and fells it again, and removing a
+                tree from the story leaves it on screen.
+              </p>
+            </li>
+            <li>
+              <h3>A room you can only look at</h3>
+              <p>
+                The lecture hall is one picture, not separate objects. Its seats can’t be sat on, so “they sit in class”
+                does not play, and any room other than the lecture hall is blank paper.
+              </p>
+            </li>
+            <li>
+              <h3>Answers that disagree</h3>
+              <p>
+                Now and then Jev’s answers contradict each other, for example casting only one of two characters while
+                another answer needs the second one. The step then can’t be played. Writing the page again usually fixes
+                it.
+              </p>
+            </li>
+          </ul>
+          <p class="aside">
+            Our measurements check contact, not whether a scene looks right: fingers, collisions between whole bodies
+            and timing are not checked.
+          </p>
+        </section>
+
+        <section aria-labelledby="next-title">
+          <h2 id="next-title">Where it could go next</h2>
+          <ol class="steps">
+            <li>
+              <h3>More real places</h3>
+              <p>
+                Capture more rooms, such as a home, a library or a classroom, and split each capture into its parts, so
+                a seat in the picture becomes a seat the characters can use.
+              </p>
+            </li>
+            <li>
+              <h3>Characters from outside the library</h3>
+              <p>
+                Make a model for something the catalog lacks, from text or from a child’s own drawing, in the same
+                style, rigged so it can act.
+              </p>
+            </li>
+            <li>
+              <h3>Judging how a scene looks</h3>
+              <p>
+                Add a held-out set of stories, and have a vision model compare frames of each scene with its page, so we
+                measure whether a scene reads right and not only whether a hand touches a cup.
+              </p>
+            </li>
+            <li>
+              <h3>Richer acting</h3>
+              <p>
+                Fingers that close round what they hold, bodies that don’t pass through each other, several people
+                acting on one object at once, and longer pages than 12 steps.
+              </p>
+            </li>
+            <li>
+              <h3>A finished book</h3>
+              <p>
+                Read the story aloud as it plays, and keep each page as a picture or a clip, so a story can be shared as
+                a book or a film. Recorded examples on the start screen would show it without a key.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="onward" aria-label="More">
+          <a class="cta" href="/demo">Write a story <span aria-hidden="true">→</span></a>
+          <a class="cta ghost" href="/how-it-works">How it works <span aria-hidden="true">→</span></a>
+        </section>
+      </article>
+    </main>
+    <script type="module" src="/client/site/nav.js"></script>
+  </body>
+</html>

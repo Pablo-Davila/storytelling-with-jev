@@ -4,6 +4,7 @@
 const PAGES = [
   { href: '/how-it-works', name: 'How it works' },
   { href: '/related-work', name: 'Related work' },
+  { href: '/results', name: 'Results' },
   { href: '/labs', name: 'Labs', also: '/labs/' },
 ];
 

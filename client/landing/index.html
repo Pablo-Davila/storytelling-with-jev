@@ -88,45 +88,37 @@
         <h2 id="films-title" class="hand">See it draw</h2>
         <figure class="film first">
           <div class="frame">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/2yJgwwDcgV8?rel=0"
-              title="Storytelling with Jev: demo one"
-              loading="lazy"
-              allow="
-                accelerometer;
-                autoplay;
-                clipboard-write;
-                encrypted-media;
-                gyroscope;
-                picture-in-picture;
-                web-share;
-              "
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
+            <video
+              src="/assets/videos/demo1.mp4"
+              poster="/assets/videos/demo1.jpg"
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="Storytelling with Jev: Elsa and Anna, a story in five pages"
+            ></video>
           </div>
-          <figcaption><b>fig. 1</b> Lorem ipsum dolor sit amet, consectetur.</figcaption>
+          <figcaption>
+            <b>fig. 1</b> Elsa and Anna walk in the snowy mountains, an ice castle appears, and the next day they make
+            up in our lecture hall.
+          </figcaption>
         </figure>
         <figure class="film second">
           <div class="frame">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/tAO7TVZVazc?rel=0"
-              title="Storytelling with Jev: demo two"
-              loading="lazy"
-              allow="
-                accelerometer;
-                autoplay;
-                clipboard-write;
-                encrypted-media;
-                gyroscope;
-                picture-in-picture;
-                web-share;
-              "
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
+            <video
+              src="/assets/videos/demo2.mp4"
+              poster="/assets/videos/demo2.jpg"
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="Storytelling with Jev: one story, from a king dancing to a dinosaur chase"
+            ></video>
           </div>
-          <figcaption><b>fig. 2</b> Sed ut perspiciatis unde omnis iste natus.</figcaption>
+          <figcaption>
+            <b>fig. 2</b> A scene that changes as you write: dancers, horses, a snowman in the rain, and a dinosaur
+            chase.
+          </figcaption>
         </figure>
       </section>
 
@@ -134,19 +126,19 @@
         <article class="page left" aria-labelledby="what-title">
           <h2 id="what-title" class="hand">What it does</h2>
           <p class="drop">
-            Write your own children’s story and watch it come to life as a small 3D world, where the characters act it out. Type
-            “A girl sits on a chair in a garden and picks up a pear”, and a girl will sit down in a garden, get up, walk
-            over to a pear and pick it up, drawn in pencil on paper.
+            Write your own children’s story and watch it come to life as a small 3D world, where the characters act it
+            out. Type “A girl sits on a chair in a garden and picks up a pear”, and a girl will sit down in a garden,
+            get up, walk over to a pear and pick it up, drawn in pencil on paper.
           </p>
           <p>
-            Nothing in the scene is chosen by hand. Who is in it, where it takes place, the time of day, the weather, and what each character is doing
-            is all inferred from your words. What you leave out is filled in, so a scene that never specifies a location
-            still happens in the one it most likely would.
+            Nothing in the scene is chosen by hand. Who is in it, where it takes place, the time of day, the weather,
+            and what each character is doing is all inferred from your words. What you leave out is filled in, so a
+            scene that never specifies a location still happens in the one it most likely would.
           </p>
           <p>
-            Keep writing and the story remembers. Later pages can reference “she” or “the dog”, and the same characters get used.
-            Each page carries on from where the last one ended. Pause while you type and the page draws as you go. Press
-            Enter to turn to the next.
+            Keep writing and the story remembers. Later pages can reference “she” or “the dog”, and the same characters
+            get used. Each page carries on from where the last one ended. Pause while you type and the page draws as you
+            go. Press Enter to turn to the next.
           </p>
           <span class="folio" aria-hidden="true">1</span>
         </article>
@@ -160,24 +152,25 @@
             <li>
               <h3>Your story is broken down</h3>
               <p>
-                Each sentence in your story is turned into an action. When one sentence tells several
-                things, an LLM turns it into steps, adding only what has to come first, like a character standing up
-                before walking over.
+                Each sentence in your story is turned into an action. When one sentence tells several things, an LLM
+                turns it into steps, adding only what has to come first, like a character standing up before walking
+                over.
               </p>
             </li>
             <li>
               <h3>Jev decides the scene</h3>
               <p>
                 <a href="https://typesafe.ai">Jev</a> answers a list of questions and uses probabilities to choose the
-                models and the actions. The questions cover who is in the scene, what they are doing and to whom, where it takes place, and in
-                what light and weather. It uses your earlier pages as context, so the story stays consistent.
+                models and the actions. The questions cover who is in the scene, what they are doing and to whom, where
+                it takes place, and in what light and weather. It uses your earlier pages as context, so the story stays
+                consistent.
               </p>
             </li>
             <li>
               <h3>You get an animated scene</h3>
               <p>
-                The answers become a script, and the characters act it out. They walk, sit, pick things up, and more! The camera
-                follows whoever the story is about. Then the next step begins.
+                The answers become a script, and the characters act it out. They walk, sit, pick things up, and more!
+                The camera follows whoever the story is about. Then the next step begins.
               </p>
             </li>
           </ol>
@@ -196,6 +189,7 @@
     <footer>
       <a href="/how-it-works">How it works</a>
       <a href="/related-work">Related work</a>
+      <a href="/results">Results</a>
       <a href="/labs">Labs</a>
       <a href="/credits">Asset credits</a>
     </footer>

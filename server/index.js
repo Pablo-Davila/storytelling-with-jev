@@ -23,6 +23,7 @@ const PAGES = {
   '/demo': 'client/index.html',
   '/how-it-works': 'client/how-it-works/index.html',
   '/related-work': 'client/related-work/index.html',
+  '/results': 'client/results/index.html',
   '/labs': 'labs/index.html',
   '/credits': 'assets/CREDITS.md',
 };
@@ -35,6 +36,7 @@ const TYPES = {
   wasm: 'application/wasm',
   md: 'text/plain; charset=utf-8',
   jpg: 'image/jpeg',
+  mp4: 'video/mp4',
   png: 'image/png',
   bin: 'application/octet-stream',
   glb: 'model/gltf-binary',
@@ -69,7 +71,23 @@ const server = http.createServer(async (req, res) => {
   const file = req.method === 'GET' && resolve(new URL(req.url, 'http://localhost').pathname);
   const content = file && (await readFile(file).catch(() => null));
   if (!content) return res.writeHead(404).end();
-  res.writeHead(200, { 'Content-Type': TYPES[file.split('.').pop()], 'Cache-Control': 'no-cache' }).end(content);
+  const headers = {
+    'Content-Type': TYPES[file.split('.').pop()],
+    'Cache-Control': 'no-cache',
+    'Accept-Ranges': 'bytes',
+  };
+  // A part of the file (`Range: bytes=start-end`), as a video asks for when it is scrubbed.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (range && (range[1] || range[2])) {
+    const size = content.length;
+    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start > end || start >= size) return res.writeHead(416, { 'Content-Range': `bytes */${size}` }).end();
+    return res
+      .writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}` })
+      .end(content.subarray(start, end + 1));
+  }
+  res.writeHead(200, headers).end(content);
 });
 server.listen(Number(process.env.PORT || 4173), '127.0.0.1', () =>
   console.log('Storytelling with Jev running on http://127.0.0.1:' + server.address().port),
