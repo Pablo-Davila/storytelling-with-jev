@@ -1,0 +1,49 @@
+/* The site's menu (nav.js), the same on every page: home, the pages, and the storybook. */
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 24px;
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  font: 18px var(--hand);
+}
+.site-nav div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 4px 22px;
+}
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a:hover,
+.site-nav a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--plum);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+.site-nav a[aria-current] {
+  font-weight: 700;
+}
+/* The end of a page: the storybook and the next page (nav.js). */
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin: 80px 0 0;
+}
+@media (max-width: 800px) {
+  .site-nav {
+    flex-direction: column;
+  }
+  .site-nav div {
+    justify-content: start;
+  }
+}

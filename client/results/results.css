@@ -118,9 +118,17 @@
   margin-top: 22px;
 }
 
-.onward {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  align-items: center;
+/* The main features: each a title, what it does and how, and its demo. */
+.feature + .feature {
+  margin-top: 64px;
+}
+.feature h3 {
+  margin: 0 0 8px;
+  font: 700 26px/1.2 var(--hand);
+}
+.feature > p {
+  margin: 0;
+}
+.feature:nth-of-type(even) .film {
+  transform: rotate(0.9deg);
 }

@@ -1,34 +1,50 @@
-// The site's menu, at the top of the how-it-works page, the labs' home and every lab: home on the left, the pages in
-// the middle (a lab is reached from the labs' home), the storybook on the right. Load it as a module
-// on any page that uses site.css.
+// The site's menu, at the top of the landing page, the how-it-works page, the labs' home and every lab: home on the
+// left, the pages in the middle (a lab is reached from the labs' home), the storybook on the right. Load it as a module
+// on any page; it brings its own look (nav.css).
 const PAGES = [
-  { href: '/how-it-works', name: 'How it works' },
-  { href: '/related-work', name: 'Related work' },
+  { href: '/how-it-works', name: 'How It Works' },
   { href: '/results', name: 'Results' },
+  { href: '/related-work', name: 'Related Work' },
   { href: '/labs', name: 'Labs', also: '/labs/' },
 ];
 
 const link = (href, text, current) => `<a href="${href}"${current ? ' aria-current="page"' : ''}>${text}</a>`;
 const here = location.pathname;
+document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/client/site/nav.css" />');
 const nav = document.createElement('nav');
 nav.className = 'site-nav';
 nav.ariaLabel = 'Site';
 nav.innerHTML =
-  link('/', '← Home') +
+  link('/', 'Home', here === '/') +
   `<div>${PAGES.map(({ href, name, also }) => link(href, name, here === href || (also && here.startsWith(also)))).join('')}</div>` +
-  link('/demo', 'Storybook →');
+  link('/demo', 'Storybook');
 document.body.prepend(nav);
+
+// The end of each page in the menu: the storybook, and the page after it in the menu's order.
+const at = PAGES.findIndex(({ href }) => here === href),
+  next = PAGES[at + 1];
+if (at >= 0) {
+  const onward = document.createElement('nav');
+  onward.className = 'onward';
+  onward.ariaLabel = 'Next';
+  const arrow = ' <span aria-hidden="true">→</span>';
+  onward.innerHTML =
+    `<a class="cta" href="/demo">Write a story${arrow}</a>` +
+    (next ? `<a class="cta ghost" href="${next.href}">${next.name}${arrow}</a>` : '');
+  document.querySelector('main').append(onward);
+}
 
 // The pencil filters site.css draws its lines with, as on the landing page (client/landing/index.html): a wobble in
 // three seeds (#pencil, #pencil-1, #pencil-2, between which a line boils), and #graphite, the wobble broken up by the
-// paper's grain.
+// paper's grain. The landing page draws its own.
 const wobble = seed => `
   <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${seed}" result="wobble" />
   <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="drawn" />`;
 const AREA = 'x="-5%" y="-5%" width="110%" height="110%"';
-document.body.insertAdjacentHTML(
-  'afterbegin',
-  `<svg class="pencil-defs" aria-hidden="true" focusable="false">
+if (!document.getElementById('pencil'))
+  document.body.insertAdjacentHTML(
+    'afterbegin',
+    `<svg class="pencil-defs" aria-hidden="true" focusable="false">
     <filter id="pencil" ${AREA}>${wobble(3)}</filter>
     <filter id="pencil-1" ${AREA}>${wobble(11)}</filter>
     <filter id="pencil-2" ${AREA}>${wobble(27)}</filter>
@@ -38,4 +54,4 @@ document.body.insertAdjacentHTML(
       <feComposite in="drawn" in2="speckle" operator="in" />
     </filter>
   </svg>`,
-);
+  );

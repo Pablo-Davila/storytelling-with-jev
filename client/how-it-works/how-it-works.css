@@ -99,13 +99,198 @@
   font: 700 20px/1.4 var(--hand);
 }
 
-.onward .cta {
-  margin-top: 10px;
+/* The page's four stages at a glance: a number circled in pencil with an arrow on to the next, a drawing with an
+   arrow on to the next, and what happens there. */
+.pipeline {
+  --gap: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 var(--gap);
+  /* Wider than the page's column (up to 1320px), within the window. */
+  margin: 0 calc(50% - min(660px, 50vw - 24px)) 48px;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+.pipeline > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pipeline .num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 50px;
+  height: 50px;
+  border: 1.5px solid var(--plum);
+  border-radius: 50%;
+  color: var(--plum);
+  font: 700 25px var(--hand);
+  filter: url(#pencil);
+}
+.pipeline > li:nth-child(even) .num {
+  filter: url(#pencil-1);
+}
+/* The arrow on to the next number: from this circle's edge to the next one's. */
+.pipeline > li:not(:last-child) .num::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 22px);
+  width: calc((100cqw - 3 * var(--gap)) / 4 + var(--gap) - 50px - 44px);
+  height: 10px;
+  margin-top: -5px;
+  background:
+    linear-gradient(var(--graphite), var(--graphite)) left center / calc(100% - 2px) 1.3px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M1 1l6 4-6 4' fill='none' stroke='%235b5a60' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      right center / 8px 10px no-repeat;
+}
+.pipeline h3 {
+  margin: 18px 0 0;
+  font-size: 22px;
+  text-align: center;
+}
+.pipeline .art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+  margin: 18px 0 22px;
+}
+.pipeline .art img {
+  max-width: 100%;
+  height: auto;
+}
+/* The drawings' arrows, one between each two (drawn with them, pipeline/arrow.png). */
+.pipeline > li:not(:last-child) .art::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(var(--gap) / -2 - 40px);
+  width: 80px;
+  height: 17px;
+  margin-top: -8px;
+  background: url('/client/how-it-works/pipeline/arrow.png') center / contain no-repeat;
+}
+.pipeline > li > ul {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+  color: #4d4239;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.pipeline > li > ul > li + li {
+  margin-top: 6px;
+}
+.pipeline dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 8px;
+  margin: 6px 0 0 14px;
+}
+.pipeline dt {
+  white-space: nowrap;
+}
+.pipeline dd {
+  margin: 0;
+}
+/* A page and the steps it became. */
+.pipeline .split {
+  position: relative;
+  text-wrap: pretty;
+  margin: 22px 0 0;
+  padding: 16px 20px;
+  font-size: 15px;
+}
+.pipeline .split::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--plum);
+  border-radius: 10px;
+  filter: url(#pencil-2);
+  pointer-events: none;
+}
+.pipeline .split blockquote {
+  margin: 0;
+  font: 19px/1.3 var(--hand);
+}
+.pipeline .split .down {
+  display: block;
+  margin: 2px 0 6px;
+  font: 22px/1 var(--hand);
+  text-align: center;
+}
+.pipeline .split ol {
+  margin: 0;
+  padding-left: 1.4em;
+  color: #4d4239;
+}
+@media (max-width: 900px) {
+  .pipeline {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px var(--gap);
+  }
+  .pipeline .num::after,
+  .pipeline .art::after {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .pipeline {
+    grid-template-columns: 1fr;
+  }
 }
 
-.pipeline-diagram {
+/* The storybook's button for what Jev decided (client/index.html, #panel-toggle), in a sentence. */
+.button-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0 0.1em;
+  border-radius: 0.25em;
+  background: #0006;
+  color: #fff;
+  vertical-align: -0.2em;
+}
+.button-icon svg {
+  width: 66%;
+  height: 66%;
+}
+
+/* An action placed by default beside its target and fitted to it, recorded from the Contact profiles lab, on the
+   pencil style's paper. */
+.fit {
+  margin: 26px 0 30px;
+}
+.fit video {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 40px;
+  border-radius: 4px;
+}
+.fit .tile::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid var(--plum);
+  border-radius: 6px;
+  filter: url(#pencil);
+  pointer-events: none;
+}
+.fit:nth-of-type(even) .tile::after {
+  filter: url(#pencil-1);
+}
+.fit figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 17px/1.4 var(--hand);
+}
+.fit figcaption b {
+  color: var(--ink);
 }

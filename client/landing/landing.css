@@ -56,29 +56,6 @@ a:focus-visible {
     cursive;
 }
 
-/* ——— Top line ——— */
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  max-width: var(--wide);
-  margin: 0 auto;
-  padding: 22px var(--gutter);
-  font: 18px var(--hand);
-}
-.top .mark {
-  color: var(--muted);
-}
-.top a {
-  text-decoration: none;
-}
-.top a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-}
-
 /* ——— Title ——— */
 .hero {
   max-width: var(--wide);
@@ -496,7 +473,6 @@ figcaption b {
 footer {
   display: flex;
   justify-content: center;
-  gap: 26px;
   margin-top: clamp(100px, 15vh, 150px);
   padding: 0 var(--gutter) 40px;
   color: var(--muted);
@@ -512,9 +488,6 @@ footer a:hover {
 @media (max-width: 760px) {
   body {
     font-size: 17px;
-  }
-  .top .mark {
-    display: none;
   }
   .film.first,
   .film.second {

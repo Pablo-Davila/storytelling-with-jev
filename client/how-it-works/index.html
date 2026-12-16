@@ -17,7 +17,7 @@
   <body>
     <main>
       <header>
-        <p class="kicker">how it works</p>
+        <p class="kicker">How It Works</p>
         <h1>From a page of words to a scene in pencil</h1>
         <p>
           A page is split into actions. <a href="https://typesafe.ai">Jev</a> answers a fixed set of questions about
@@ -25,13 +25,71 @@
         </p>
       </header>
 
-      <img
-        class="pipeline-diagram"
-        src="/client/how-it-works/storytelling-pipeline.png"
-        alt="Four stages: write a page, turn it into steps, ask Jev, and act out the scene."
-        width="1344"
-        height="756"
-      />
+      <ol class="pipeline" aria-label="How a page becomes a scene">
+        <li>
+          <span class="num">1</span>
+          <h3>You write a page</h3>
+          <div class="art"><img src="/client/how-it-works/pipeline/write.png" alt="" width="166" height="128" /></div>
+          <ul>
+            <li>Type your words onto the page</li>
+            <li>Drawing waits until you pause</li>
+          </ul>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <h3>It becomes steps</h3>
+          <div class="art"><img src="/client/how-it-works/pipeline/steps.png" alt="" width="166" height="122" /></div>
+          <ul>
+            <li>Language model splits text into actions</li>
+            <li>Adds preparation steps to ready actors</li>
+          </ul>
+          <figure class="split">
+            <blockquote>“A girl sits on a chair in a field and picks up an apple.”</blockquote>
+            <span class="down" aria-hidden="true">↓</span>
+            <ol>
+              <li>Sits on the chair in the field</li>
+              <li>Stands up from the chair</li>
+              <li>Walks to the apple</li>
+              <li>Picks up the apple</li>
+            </ol>
+          </figure>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <h3>Jev answers questions</h3>
+          <div class="art">
+            <img src="/client/how-it-works/pipeline/questions.png" alt="" width="110" height="134" />
+          </div>
+          <ul>
+            <li>Jev reads step, context &amp; earlier steps</li>
+            <li>
+              Up to 4 rounds of structured questions:
+              <dl>
+                <dt>Round 1:</dt>
+                <dd>Location, light, weather, core categories</dd>
+                <dt>Round 2:</dt>
+                <dd>Specific models &amp; terrain features</dd>
+                <dt>Round 3:</dt>
+                <dd>Match characters to story words</dd>
+                <dt>Round 4:</dt>
+                <dd>Newcomer actions &amp; relative positions</dd>
+              </dl>
+            </li>
+            <li>Language model counts how many of each</li>
+          </ul>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <h3>The scene acts it out</h3>
+          <div class="art"><img src="/client/how-it-works/pipeline/scene.png" alt="" width="181" height="121" /></div>
+          <ul>
+            <li>Answers become an animation plan</li>
+            <li>Actors navigate stage &amp; perform actions</li>
+            <li>Camera glides dynamically with subjects</li>
+            <li>Scene acts out seamlessly in the browser</li>
+          </ul>
+        </li>
+      </ol>
 
       <article class="read">
         <section aria-labelledby="page-title">
@@ -55,12 +113,12 @@
                 number the text gave. The only steps it adds are the ones that get someone ready for the next action.
               </p>
               <figure class="example tile">
-                <blockquote>A girl sits on a chair in a garden and picks up a pear.</blockquote>
+                <blockquote>A girl sits on a chair in a field and picks up an apple.</blockquote>
                 <ol>
-                  <li>The girl sits on the chair in the garden.</li>
+                  <li>The girl sits on the chair in the field.</li>
                   <li>The girl stands up from the chair.</li>
-                  <li>The girl walks to the pear.</li>
-                  <li>The girl picks up the pear.</li>
+                  <li>The girl walks to the apple.</li>
+                  <li>The girl picks up the apple.</li>
                 </ol>
               </figure>
             </li>
@@ -128,7 +186,24 @@
             goats” carry on.
           </p>
           <p class="aside">
-            In the storybook, the button at the top right opens this page’s steps and the answers Jev gave.
+            In the storybook, the
+            <span class="button-icon" role="img" aria-label="What Jev decided">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3 3 0 1 1 6 0v1" />
+                <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9" />
+                <path
+                  d="M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"
+                />
+              </svg>
+            </span>
+            button at the top right opens this page’s steps and the answers Jev gave.
           </p>
         </section>
 
@@ -146,8 +221,43 @@
             The actor is then slid and turned so the action lands on the recipient. When picking something up, a hand
             meets the object, or its near side when the object is too big to hold. When kicking, a foot meets the near
             face of the object. When chopping with an axe, the axe meets the wood of the trunk, not the leaves. When
-            sittting, hips meet a seat, and the legs bend so the feet stay on the floor.
+            sitting, hips meet a seat, and the legs bend so the feet stay on the floor.
           </p>
+          <figure class="fit">
+            <div class="tile">
+              <video
+                src="/client/how-it-works/fits/chop.mp4"
+                poster="/client/how-it-works/fits/chop.jpg"
+                width="1480"
+                height="642"
+                autoplay
+                muted
+                loop
+                playsinline
+              ></video>
+            </div>
+            <figcaption>
+              <b>Chopping.</b> Placed by default (left), the swing misses; fitted (right), the axe meets the trunk.
+            </figcaption>
+          </figure>
+          <figure class="fit">
+            <div class="tile">
+              <video
+                src="/client/how-it-works/fits/sit.mp4"
+                poster="/client/how-it-works/fits/sit.jpg"
+                width="1480"
+                height="470"
+                autoplay
+                muted
+                loop
+                playsinline
+              ></video>
+            </div>
+            <figcaption>
+              <b>Sitting.</b> Placed by default, the farmer sits on air; fitted, his hips meet the seat.
+            </figcaption>
+          </figure>
+          <p>The <a href="/labs">Labs</a> show these and 16 more cases side by side, placed by default and fitted.</p>
           <p>
             Fallbacks for certain interactions (i.e. a pickup where a hand cannot reach, or a sit that cannot land) are
             handled on their own. If a hand is only a little short of the object, the body comes down and the fit is
@@ -237,6 +347,25 @@
           </p>
         </section>
 
+        <section aria-labelledby="runs-title">
+          <h2 id="runs-title">What it runs on</h2>
+          <ul class="limits">
+            <li>
+              <b>3D models:</b> 190 stylized characters, animals and objects, and 22 settings, all free to share (most
+              CC0, the rest MIT or CC BY; see the <a href="/credits">asset credits</a>). People move with 50 recorded
+              actions, mostly from Quaternius’s Universal Animation Library.
+            </li>
+            <li>
+              <b>Our lecture hall:</b> We photographed it and rebuilt it as a Gaussian splat of about 2.2 million
+              points.
+            </li>
+            <li>
+              <b>Cost:</b> Jev’s answers for one step cost about $0.001. Splitting pages and counting use NVIDIA’s free
+              Nemotron model. Everything is drawn in the browser with three.js on WebGPU.
+            </li>
+          </ul>
+        </section>
+
         <section aria-labelledby="limits-title">
           <h2 id="limits-title">What it can’t show</h2>
           <ul class="limits">
@@ -246,14 +375,12 @@
             </li>
             <li>The only room is the lecture hall. Any other room is blank paper.</li>
             <li>
-              One action on an object plays at a time. Several people can share one seat. A page has at most 12 steps.
+              Characters can only do the actions in our library, and objects only change in the ways their models allow.
+              Anything else plays as the closest action there is.
             </li>
+            <li>One action on an object plays at a time. A page has at most 12 steps.</li>
             <li>A scene shows at most 40 of any one thing.</li>
           </ul>
-        </section>
-
-        <section class="onward" aria-labelledby="related-work-title">
-          <a class="cta ghost" href="/related-work">See related work <span aria-hidden="true">→</span></a>
         </section>
       </article>
     </main>

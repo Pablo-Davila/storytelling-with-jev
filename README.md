@@ -157,10 +157,10 @@ client/
   world/        land, plants, clouds, rain, particles
   interaction/  fits characters to what they touch (sit, chop, give…)
   landing/      the landing page at / (the storybook is at /demo)
-  how-it-works/ the how-it-works page, at /how-it-works
+  how-it-works/ the how-it-works page, at /how-it-works (pipeline/: the diagram's drawings; fits/: clips from the labs)
   related-work/ the related-work page, at /related-work
-  results/      the results page, at /results: the demo videos, what worked and didn't, what next
-  site/         the look and menu the how-it-works and related-work pages and the labs share
+  results/      the results page, at /results: the demo videos, the main features, what worked and didn't, what next
+  site/         the look, menu and closing buttons every page but the storybook shares (nav.js, nav.css)
 shared/         questions for Jev, answers → plan, interaction plans
   catalog/      every model and place, by category
 server/         API, requests to Jev and the LLMs, tracing
@@ -168,7 +168,7 @@ api/            the same API as Vercel functions
 scripts/        assets, generated docs, probe, traces, build
 labs/           experiments and evaluations, at /labs
 test/           tests, fixtures and helpers
-assets/         models, textures, credits
+assets/         models, textures, credits, the site's videos (videos/)
 docs/           guides
 ```
 
@@ -180,4 +180,4 @@ docs/           guides
 - [ASSETS.md](docs/ASSETS.md): every asset (generated)
 - [labs/README.md](labs/README.md): the interaction experiments and the evaluations
 - [TODO.md](docs/TODO.md): known bugs and planned work
-- [DEMO.md](docs/DEMO.md): stories to show the app with, and how to type them
+- [DEMO.md](docs/DEMO.md): the stories behind the site's videos, and how to type and encode them

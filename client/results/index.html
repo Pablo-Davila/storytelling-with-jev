@@ -21,7 +21,7 @@
   <body>
     <main>
       <header>
-        <p class="kicker">results</p>
+        <p class="kicker">Results</p>
         <h1>What worked and what’s next</h1>
         <p>
           We set out to see whether a model that only answers fixed questions could direct a whole 3D scene from a
@@ -45,10 +45,7 @@
                 aria-label="Storytelling with Jev: Elsa and Anna, a story in five pages"
               ></video>
             </div>
-            <figcaption>
-              <b>fig. 1</b> Elsa and Anna walk in the snowy mountains, an ice castle appears, and the next day they make
-              up in our lecture hall.
-            </figcaption>
+            <figcaption><b>fig. 1</b> A draft you can watch as one continuous story.</figcaption>
           </figure>
           <figure class="film">
             <div class="frame">
@@ -59,14 +56,122 @@
                 muted
                 playsinline
                 preload="metadata"
-                aria-label="Storytelling with Jev: one story, from a king dancing to a dinosaur chase"
+                aria-label="Storytelling with Jev: one story, from a king dancing to a herd of horses"
               ></video>
             </div>
             <figcaption>
-              <b>fig. 2</b> A scene that changes as you write: dancers, horses, a snowman in the rain, and a dinosaur
-              chase.
+              <b>fig. 2</b> Write, pause, and the pencil catches up. Add a place or a little rain and the scene redraws
+              itself.
             </figcaption>
           </figure>
+        </section>
+
+        <!-- One demo for each main feature, recorded in the storybook (assets/videos/results/); they play while on
+             screen (films.js). -->
+        <section class="features" aria-labelledby="features-title">
+          <h2 id="features-title">The main features</h2>
+          <div class="feature">
+            <h3>Redrawn at every pause</h3>
+            <p>
+              The page is drawn whenever you stop typing. Jev first checks that the words so far don’t break off
+              mid-thought, then answers for the page as it stands. Added words continue the scene, changed words redraw
+              what changed, and the rest stays where it was.
+            </p>
+            <figure class="film">
+              <div class="frame">
+                <video
+                  src="/assets/videos/results/live-redraw.mp4"
+                  poster="/assets/videos/results/live-redraw.jpg"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="A pirate ship on a sea that turns stormy, then sunny, in one sentence"
+                ></video>
+              </div>
+            </figure>
+          </div>
+          <div class="feature">
+            <h3>One sentence, several steps</h3>
+            <p>
+              Jev answers about one action at a time, so it is first asked whether a page is a single action. When it
+              isn’t, a language model splits the words into steps. The only steps it adds are the ones someone needs to
+              get ready, like standing up before walking over.
+            </p>
+            <figure class="film">
+              <div class="frame">
+                <video
+                  src="/assets/videos/results/steps.mp4"
+                  poster="/assets/videos/results/steps.jpg"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="A girl sits on a chair in a field and picks up an apple"
+                ></video>
+              </div>
+            </figure>
+          </div>
+          <div class="feature">
+            <h3>A whole scene in one page</h3>
+            <p>
+              A page can hold a short scene of its own. The steps play in order, and each starts from where the last one
+              left the stage, so the same two characters stay in the same desert from the first step to the last.
+            </p>
+            <figure class="film">
+              <div class="frame">
+                <video
+                  src="/assets/videos/results/one-page.mp4"
+                  poster="/assets/videos/results/one-page.jpg"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="A dinosaur chases a man in the desert; they stop and start again"
+                ></video>
+              </div>
+            </figure>
+          </div>
+          <div class="feature">
+            <h3>A story that remembers</h3>
+            <p>
+              Each page is read with the pages before it, and the browser keeps who is on stage, where they stand and
+              where the story is. “Him” and “they” find the right characters, and the story stays in our lecture hall.
+            </p>
+            <figure class="film">
+              <div class="frame">
+                <video
+                  src="/assets/videos/results/memory.mp4"
+                  poster="/assets/videos/results/memory.jpg"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="A king lectures in our lecture hall, a girl walks up to him, and they dance"
+                ></video>
+              </div>
+            </figure>
+          </div>
+          <div class="feature">
+            <h3>Counting</h3>
+            <p>
+              Jev picks from fixed answers and can’t answer with a number, so a small language model says how many there
+              are of each thing. It counts from who is already on stage, so a group can grow and shrink within a page.
+            </p>
+            <figure class="film">
+              <div class="frame">
+                <video
+                  src="/assets/videos/results/counting.mp4"
+                  poster="/assets/videos/results/counting.jpg"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="Four butterflies, two more join them, three leave"
+                ></video>
+              </div>
+            </figure>
+          </div>
         </section>
 
         <section aria-labelledby="worked-title">
@@ -184,13 +289,9 @@
             </li>
           </ol>
         </section>
-
-        <section class="onward" aria-label="More">
-          <a class="cta" href="/demo">Write a story <span aria-hidden="true">→</span></a>
-          <a class="cta ghost" href="/how-it-works">How it works <span aria-hidden="true">→</span></a>
-        </section>
       </article>
     </main>
     <script type="module" src="/client/site/nav.js"></script>
+    <script type="module" src="/client/results/films.js"></script>
   </body>
 </html>
